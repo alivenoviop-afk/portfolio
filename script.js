@@ -158,13 +158,29 @@ document.querySelectorAll('[data-nav]').forEach(a => {
   update();
 })();
 
-// ---------- Секция «Формулы»: зум в точку ----------
+// ---------- Секция «Формулы»: скролл-анимация как уборка снега в korshaluk ----------
+// Снег (старая формула) копится, пока листаешь; плуг проезжает слева направо,
+// счищает его, и на чистом месте проступает следующая формула.
 (function () {
+  const wrap = document.getElementById('labScroll');
   const stage = document.getElementById('labStage');
-  if (!stage) return;
+  if (!wrap || !stage) return;
+
   const slides = [...stage.querySelectorAll('.lab-slide')];
+  const plow = stage.querySelector('.lab__plow');
+  const snow = document.getElementById('labSnow');
+  const statusEl = document.getElementById('labStatus');
+  const depthEl = document.getElementById('labDepth');
   const dotsBox = document.getElementById('labDots');
-  let cur = 0, busy = false;
+  const N = slides.length;
+  const HOLD = 0.6;   // доля сегмента: формула стоит и рисуется
+  const DASH = 1400;  // == stroke-dasharray в CSS
+
+  // графики и подписи каждого слайда
+  const parts = slides.map(s => ({
+    g: s.querySelector('.g-curve:not(.g-curve--ghost)'),
+    cap: s.querySelector('.lab-slide__cap')
+  }));
 
   // точки-навигаторы
   slides.forEach((s, i) => {
@@ -173,69 +189,128 @@ document.querySelectorAll('[data-nav]').forEach(a => {
     b.textContent = String(i + 1).padStart(2, '0');
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-label', `Формула ${i + 1}`);
-    b.addEventListener('click', () => go(i));
+    b.addEventListener('click', () => scrollToSlide(i));
     dotsBox.appendChild(b);
   });
   const dots = [...dotsBox.children];
 
-  function go(next) {
-    if (busy || next === cur || next < 0 || next >= slides.length) return;
-    busy = true;
+  const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
 
-    const from = slides[cur];
-    const to = slides[next];
-
-    // точка назначения — из data-dot (проценты), от неё стартует новый слайд
-    const [dx, dy] = (to.dataset.dot || '50,50').split(',').map(Number);
-    to.style.transformOrigin = `${dx}% ${dy}%`;
-
-    from.classList.remove('is-active');
-    from.classList.add('is-out');
-    to.classList.add('is-active');
-
-    dots[cur].classList.remove('on');
-    dots[next].classList.add('on');
-    cur = next;
-
-    setTimeout(() => {
-      from.classList.remove('is-out');
-      busy = false;
-    }, 1000);
+  function metrics() {
+    const r = wrap.getBoundingClientRect();
+    const scrollable = wrap.offsetHeight - innerHeight;
+    const p = clamp01(scrollable > 0 ? -r.top / scrollable : 0);
+    return { r, p, inView: r.bottom > -100 && r.top < innerHeight + 100 };
   }
 
-  document.getElementById('labNext').addEventListener('click', () => go((cur + 1) % slides.length));
-  document.getElementById('labPrev').addEventListener('click', () => go((cur - 1 + slides.length) % slides.length));
+  function scrollToSlide(i) {
+    const scrollable = wrap.offsetHeight - innerHeight;
+    const top = wrap.getBoundingClientRect().top + scrollY;
+    const unit = Math.min(N - 1, i + 0.15);
+    const p = clamp01(unit / (N - 1));
+    window.scrollTo({ top: top + p * scrollable, behavior: 'smooth' });
+  }
 
-  // клавиши, когда секция видна
-  addEventListener('keydown', e => {
-    const r = stage.getBoundingClientRect();
-    if (r.top > innerHeight || r.bottom < 0) return;
-    if (e.key === 'ArrowRight') go((cur + 1) % slides.length);
-    if (e.key === 'ArrowLeft') go((cur - 1 + slides.length) % slides.length);
-  });
+  function render() {
+    const { p, inView } = metrics();
+    if (!inView) return;
 
-  // свайп
-  let x0 = null;
-  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  stage.addEventListener('touchend', e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 48) go(dx < 0 ? (cur + 1) % slides.length : (cur - 1 + slides.length) % slides.length);
-    x0 = null;
-  }, { passive: true });
+    const unit = p * (N - 1);          // 0 .. N-1
+    const i = Math.min(N - 1, Math.floor(unit));
+    const frac = unit - i;             // прогресс внутри сегмента
+    const transitioning = frac > HOLD && i < N - 1;
+    const t = transitioning ? (frac - HOLD) / (1 - HOLD) : 0; // 0..1 уборки
 
-  // автопрокрутка, пока секция в кадре
-  let timer = null;
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting && !timer) {
-        timer = setInterval(() => go((cur + 1) % slides.length), 6000);
-      } else if (!en.isIntersecting && timer) {
-        clearInterval(timer); timer = null;
+    slides.forEach((sl, k) => {
+      const isOld = k === i;
+      const isNew = transitioning && k === i + 1;
+      const on = isOld || isNew;
+      sl.classList.toggle('is-on', on);
+      if (!on) { sl.style.clipPath = ''; return; }
+
+      if (transitioning) {
+        // старая — правее плуга, новая — левее (за плугом уже чисто)
+        const x = (t * 100).toFixed(2);
+        sl.style.clipPath = isOld
+          ? `inset(0 0 0 ${x}%)`
+          : `inset(0 ${(100 - t * 100).toFixed(2)}% 0 0)`;
+      } else {
+        sl.style.clipPath = 'inset(0 0 0 0)';
+      }
+
+      // отрисовка графика: первый сегмент рисуется на входе,
+      // остальные приходят из-под плуга уже нарисованными и не сбрасываются
+      if (parts[k].g) {
+        const drawP = isNew
+          ? t
+          : (isOld && k === 0 && !transitioning ? clamp01(frac / HOLD) : 1);
+        parts[k].g.style.strokeDashoffset = (DASH * (1 - drawP)).toFixed(1);
       }
     });
-  }, { threshold: 0.4 });
-  io.observe(stage);
+
+    // снег копится в сегменте, плуг счищает его слева направо
+    if (snow) {
+      const grow = transitioning ? 1 : clamp01(frac / HOLD);
+      snow.style.setProperty('--snow', grow.toFixed(3));
+      snow.style.clipPath = transitioning
+        ? `inset(0 0 0 ${(t * 100).toFixed(2)}%)`
+        : 'none';
+    }
+
+    // плуг едет только во время уборки
+    if (plow) {
+      plow.style.opacity = transitioning ? '1' : '0';
+      plow.style.transform = `translateX(${(t * stage.clientWidth).toFixed(1)}px)`;
+    }
+
+    // HUD как в korshaluk: статус + глубина «снега» в см
+    if (statusEl) {
+      let text, warn = false;
+      if (p >= 0.995) { text = 'МАРШРУТ ЗАВЕРШЁН'; }
+      else if (transitioning) { text = 'ПЛУГ РАБОТАЕТ'; warn = true; }
+      else if (frac < 0.08) { text = `ФОРМУЛА ${String(i + 1).padStart(2, '0')} / 0${N}`; }
+      else { text = 'СНЕГ КОПИТСЯ'; warn = true; }
+      if (statusEl.textContent !== text) statusEl.textContent = text;
+      statusEl.classList.toggle('warn', warn);
+    }
+    if (depthEl) {
+      const cm = transitioning
+        ? Math.round(45 * (1 - t))
+        : Math.round(clamp01(frac / HOLD) * 45);
+      if (depthEl.textContent !== String(cm)) depthEl.textContent = String(cm);
+    }
+
+    // активная точка
+    const active = transitioning && t > 0.5 ? i + 1 : i;
+    dots.forEach((d, k) => d.classList.toggle('on', k === active));
+  }
+
+  // рендер на каждый кадр, когда страница двигается
+  let queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; render(); });
+  }
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  render();
+
+  // стрелки и клавиши листают страницу к нужному сегменту
+  function currentSlide() {
+    const { p } = metrics();
+    return Math.round(p * (N - 1));
+  }
+  document.getElementById('labNext').addEventListener('click', () =>
+    scrollToSlide(Math.min(N - 1, currentSlide() + 1)));
+  document.getElementById('labPrev').addEventListener('click', () =>
+    scrollToSlide(Math.max(0, currentSlide() - 1)));
+  addEventListener('keydown', e => {
+    const { r } = metrics();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); scrollToSlide(Math.min(N - 1, currentSlide() + 1)); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToSlide(Math.max(0, currentSlide() - 1)); }
+  });
 })();
 
 // ---------- Частицы в hero ----------

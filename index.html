@@ -213,13 +213,16 @@
         <h2 class="section-head__title reveal">Формулы</h2>
       </div>
       <p class="lab__lead reveal">Пять формул, вокруг которых крутится моё оборудование.
-      Листай сам или жми на точки: каждая улетает в точку, а из неё рождается следующая.</p>
+      Листай вниз: каждая формула счищается плугом, как снег на улице, и следующая
+      выходит из-под него.</p>
 
-      <div class="lab__stage reveal" id="labStage">
+      <div class="lab__scroll" id="labScroll">
+      <div class="lab__stage" id="labStage">
         <div class="lab__viewport" id="labViewport">
+          <div class="lab__snow" id="labSnow" aria-hidden="true"></div>
 
           <!-- 01 Градиентный спуск -->
-          <div class="lab-slide is-active" data-dot="78,64">
+          <div class="lab-slide is-on" data-dot="78,64">
             <div class="lab-slide__num">01 / 05</div>
             <div class="lab-slide__formula">
               <span class="f-var">θ</span><sub>t+1</sub> <span class="f-op">=</span>
@@ -306,12 +309,25 @@
 
         </div>
 
+        <!-- плуг: проезжает между формулами -->
+        <div class="lab__plow" id="labPlow" aria-hidden="true">
+          <span class="lab__plow-blade"></span>
+          <span class="lab__plow-spray"></span>
+        </div>
+
+        <!-- HUD как в korshaluk -->
+        <div class="lab__hud">
+          <span class="lab__hud-status" id="labStatus">УЛИЦА ЧИСТА</span>
+          <span class="lab__hud-depth"><b id="labDepth">0</b> см</span>
+        </div>
+
         <div class="lab__dots" id="labDots" role="tablist" aria-label="Формулы"></div>
         <div class="lab__nav">
           <button class="lab__arrow" id="labPrev" aria-label="Предыдущая">←</button>
-          <span class="lab__hint">листай · свайп · ←→</span>
+          <span class="lab__hint">листай вниз</span>
           <button class="lab__arrow" id="labNext" aria-label="Следующая">→</button>
         </div>
+      </div>
       </div>
     </section>
 

@@ -403,8 +403,10 @@ section { padding: clamp(70px, 12vh, 150px) clamp(20px, 4vw, 56px); }
   font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.6;
   margin: calc(-1 * clamp(20px, 4vh, 44px)) 0 clamp(30px, 5vh, 56px);
 }
+.lab__scroll { position: relative; height: 500vh; }
 .lab__stage {
-  position: relative;
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
   border: 1px solid var(--line);
   background:
     linear-gradient(rgba(242,242,240,0.035) 1px, transparent 1px),
@@ -414,8 +416,7 @@ section { padding: clamp(70px, 12vh, 150px) clamp(20px, 4vw, 56px); }
   overflow: hidden;
 }
 .lab__viewport {
-  position: relative;
-  min-height: clamp(420px, 62vh, 640px);
+  position: absolute; inset: 0;
 }
 .lab-slide {
   position: absolute; inset: 0;
@@ -425,29 +426,11 @@ section { padding: clamp(70px, 12vh, 150px) clamp(20px, 4vw, 56px); }
   padding: clamp(26px, 5vw, 60px);
   text-align: center;
   opacity: 0; visibility: hidden;
-  transform: scale(0.16);
-  transform-origin: 78% 64%;
-  transition:
-    opacity 0.75s var(--ease),
-    transform 0.95s var(--ease),
-    visibility 0s linear 0.95s;
+  /* всё управляется из JS по скроллу */
+  clip-path: inset(0 0 0 0);
+  will-change: clip-path, opacity;
 }
-.lab-slide.is-active {
-  opacity: 1; visibility: visible;
-  transform: scale(1);
-  transition:
-    opacity 0.75s var(--ease) 0.35s,
-    transform 0.95s var(--ease) 0.3s,
-    visibility 0s;
-}
-.lab-slide.is-out {
-  opacity: 0;
-  transform: scale(7);
-  transition:
-    opacity 0.7s var(--ease) 0.15s,
-    transform 0.95s var(--ease),
-    visibility 0s linear 0.95s;
-}
+.lab-slide.is-on { opacity: 1; visibility: visible; }
 .lab-slide__num {
   font-size: 0.72rem; letter-spacing: 0.3em; color: var(--accent);
   text-transform: uppercase;
@@ -483,15 +466,10 @@ section { padding: clamp(70px, 12vh, 150px) clamp(20px, 4vw, 56px); }
   stroke-linecap: round;
   stroke-dasharray: 1400; stroke-dashoffset: 1400;
 }
-.g-curve--ghost { stroke: rgba(242,242,240,0.3); stroke-width: 1.5; stroke-dasharray: 6 8; }
-.lab-slide.is-active .g-curve:not(.g-curve--ghost) {
-  animation: drawCurve 1.6s var(--ease) 0.7s forwards;
-}
-.lab-slide.is-active .g-curve--ghost { stroke-dashoffset: 0; animation: none; }
-@keyframes drawCurve { to { stroke-dashoffset: 0; } }
+.g-curve--ghost { stroke: rgba(242,242,240,0.3); stroke-width: 1.5; stroke-dasharray: 6 8; stroke-dashoffset: 0; }
 .g-dot { fill: var(--fg); }
 .g-dot--pulse { fill: var(--accent); transform-box: fill-box; transform-origin: center; }
-.lab-slide.is-active .g-dot--pulse { animation: dotPulse 1.8s ease-in-out infinite 1.6s; }
+.lab-slide.is-on .g-dot--pulse { animation: dotPulse 1.8s ease-in-out infinite; }
 @keyframes dotPulse {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.7); }
@@ -500,11 +478,9 @@ section { padding: clamp(70px, 12vh, 150px) clamp(20px, 4vw, 56px); }
   max-width: 540px; color: var(--muted);
   font-size: clamp(0.88rem, 1.3vw, 1rem); line-height: 1.55;
   opacity: 0; transform: translateY(14px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
-.lab-slide.is-active .lab-slide__cap {
-  animation: capIn 0.7s var(--ease) 1.4s forwards;
-}
-@keyframes capIn { to { opacity: 1; transform: none; } }
+.lab-slide.is-on .lab-slide__cap { opacity: 1; transform: none; transition-delay: 0.5s; }
 
 .lab__dots {
   position: absolute; left: 50%; bottom: 22px;
@@ -543,6 +519,65 @@ section { padding: clamp(70px, 12vh, 150px) clamp(20px, 4vw, 56px); }
   .lab__nav { right: 12px; bottom: 66px; }
   .lab__dots { bottom: 16px; }
 }
+
+/* ---------------- Плуг, снег, HUD (как в korshaluk) ---------------- */
+.lab__snow {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 26%; pointer-events: none; z-index: 2;
+  background:
+    radial-gradient(60% 100% at 12% 100%, rgba(240,247,252,0.16), transparent 70%),
+    radial-gradient(55% 100% at 45% 100%, rgba(240,247,252,0.13), transparent 70%),
+    radial-gradient(65% 100% at 82% 100%, rgba(240,247,252,0.17), transparent 70%);
+  transform: scaleY(var(--snow, 0));
+  transform-origin: bottom;
+}
+.lab__plow {
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: 120px; margin-left: -60px;
+  z-index: 4; pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.lab__plow-blade {
+  position: absolute; top: 8%; bottom: 8%; left: 50%;
+  width: 3px; margin-left: -1.5px;
+  background: linear-gradient(180deg, transparent, var(--accent) 18%, #fff 50%, var(--accent) 82%, transparent);
+  box-shadow: 0 0 22px 4px rgba(255,77,0,0.55);
+}
+.lab__plow-blade::before,
+.lab__plow-blade::after {
+  content: ""; position: absolute; left: 50%; top: 0;
+  width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  background: var(--fg); border-radius: 50%;
+  box-shadow: 0 0 12px 3px rgba(255,255,255,0.5);
+}
+.lab__plow-blade::after { top: auto; bottom: 0; }
+.lab__plow-spray {
+  position: absolute; top: 10%; bottom: 10%; left: 50%;
+  width: 70px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(244,250,255,0.9) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 60% 55%, rgba(244,250,255,0.75) 0 3.5px, transparent 4px),
+    radial-gradient(circle at 30% 75%, rgba(244,250,255,0.85) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 80% 22%, rgba(244,250,255,0.7) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 45% 12%, rgba(244,250,255,0.8) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 70% 88%, rgba(244,250,255,0.8) 0 2.5px, transparent 3px);
+  animation: sprayShift 0.45s linear infinite;
+  opacity: 0.9;
+}
+@keyframes sprayShift {
+  from { transform: translateY(-14px); }
+  to { transform: translateY(14px); }
+}
+.lab__hud {
+  position: absolute; top: clamp(16px, 3vh, 30px); left: clamp(16px, 3vw, 34px);
+  z-index: 5; display: flex; gap: 18px; align-items: baseline;
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); pointer-events: none;
+}
+.lab__hud-status { color: var(--fg); min-width: 210px; }
+.lab__hud-status.warn { color: var(--accent); }
+.lab__hud-depth b { color: var(--accent); font-size: 1rem; letter-spacing: 0; }
 
 /* ---------------- Прочие анимации ---------------- */
 .magnetic { will-change: transform; transition: transform 0.35s var(--ease); }
