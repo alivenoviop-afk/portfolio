@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хачатурян Давид — Creative Technologist</title>
+  <meta name="description" content="Портфолио Хачатуряна Давида Арамаисовича — лидер проектов, creative technologist, 3D-моделирование, креативное программирование.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text y='.9em' font-size='90' x='50%' text-anchor='middle' fill='%23ff4d00'>Х</text></svg>">
+</head>
+<body>
+
+  <!-- Прелоадер -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__letters" aria-hidden="true">
+        <span>Х</span><span>А</span><span>Ч</span><span>А</span><span>Т</span><span>У</span><span>Р</span><span>Я</span><span>Н</span>
+      </div>
+      <div class="preloader__bar"><i id="preloaderBar"></i></div>
+      <div class="preloader__status"><span id="preloaderPct">0</span>%</div>
+    </div>
+  </div>
+
+  <!-- Кастомный курсор -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Прогресс скролла -->
+  <div class="progress" id="progress" aria-hidden="true"><i></i></div>
+
+  <!-- Навигация -->
+  <header class="nav" id="nav">
+    <nav class="nav__links">
+      <a href="#about" data-nav><span class="idx">01</span> Обо мне</a>
+      <a href="#projects" data-nav><span class="idx">02</span> Проекты</a>
+      <a href="#lab" data-nav><span class="idx">03</span> Формулы</a>
+      <a href="#certificates" data-nav><span class="idx">04</span> Дипломы</a>
+      <a href="#contact" data-nav><span class="idx">05</span> Контакты</a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Меню"><i></i><i></i></button>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" data-nav><span>01</span> Обо мне</a>
+    <a href="#projects" data-nav><span>02</span> Проекты</a>
+    <a href="#lab" data-nav><span>03</span> Формулы</a>
+    <a href="#certificates" data-nav><span>04</span> Дипломы</a>
+    <a href="#contact" data-nav><span>05</span> Контакты</a>
+  </div>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__meta">
+        <span>Алматы, KZ</span>
+        <span>©2026</span>
+      </div>
+      <h1 class="hero__title">
+        <span class="line"><span class="line__inner">Хачатурян</span></span>
+        <span class="line"><span class="line__inner">Давид <em>—</em></span></span>
+        <span class="line line--outline"><span class="line__inner">Creative</span></span>
+        <span class="line"><span class="line__inner">Technologist<span class="accent">.</span></span></span>
+      </h1>
+      <div class="hero__bottom">
+        <p class="hero__tag" data-scramble>Веду проекты до MVP · Пишу код · Печатаю в 3D</p>
+        <a href="#about" class="hero__scroll" data-nav>
+          <span>Скролль</span>
+          <svg width="12" height="40" viewBox="0 0 12 40" fill="none"><path d="M6 0v38M6 38l5-5M6 38l-5-5" stroke="currentColor"/></svg>
+        </a>
+      </div>
+      <div class="hero__marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>SMART NOMAD STARTUP BATTLE 2026 — 1-Е МЕСТО FIZTEX HACKATHON · КОМАНДА «ПАНТЕРЫ» — 6 ПРОЕКТОВ — MVP — 3D-ПЕЧАТЬ —&nbsp;</span>
+          <span>SMART NOMAD STARTUP BATTLE 2026 — 1-Е МЕСТО FIZTEX HACKATHON · КОМАНДА «ПАНТЕРЫ» — 6 ПРОЕКТОВ — MVP — 3D-ПЕЧАТЬ —&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОБО МНЕ -->
+    <section class="about" id="about">
+      <div class="section-head">
+        <span class="section-head__idx">(01)</span>
+        <h2 class="section-head__title reveal">Обо мне</h2>
+      </div>
+      <div class="about__grid">
+        <p class="about__lead reveal">
+          Беру проект с нуля и довожу до работающего MVP: рисую архитектуру, пишу код,
+          собираю прототип и показываю его жюри. Отдельно держу 3D-печать: ловлю брак
+          на моделях и подкручиваю параметры прямо во время печати.
+        </p>
+        <div class="about__stats">
+          <div class="stat reveal"><b data-count="6">0</b><span>проектов в портфолио</span></div>
+          <div class="stat reveal"><b data-count="1">0</b><span>1-е место · команда «Пантеры»</span></div>
+          <div class="stat reveal"><b data-count="1200">0</b><span>подписчиков на пике «Alive R»</span></div>
+        </div>
+      </div>
+
+      <div class="skills">
+        <div class="skills__col reveal">
+          <h3>Технические</h3>
+          <ul>
+            <li>Opencode</li><li>C++</li><li>Sharp3D</li>
+            <li>QIDI Studio</li><li>Adobe Photoshop</li>
+            <li>Adobe Illustrator</li><li>Telegraf</li>
+          </ul>
+        </div>
+        <div class="skills__col reveal">
+          <h3>Прочее</h3>
+          <ul>
+            <li>Аналитика данных</li><li>Создание нарративов</li><li>Продакт-менеджер</li>
+          </ul>
+          <h3 class="mt">Языки</h3>
+          <ul>
+            <li>Русский — нативный</li><li>Чешский — A1/2</li><li>Украинский — A1</li>
+          </ul>
+        </div>
+        <div class="skills__col reveal">
+          <h3>Будущее</h3>
+          <p>С июня 2026 качаю аналитические инструменты инженеров, с августа учу чешский
+          всерьёз. Цель — поступление в Чехию на инженерную или социально-инженерную
+          специальность.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРОЕКТЫ -->
+    <section class="projects" id="projects">
+      <div class="section-head">
+        <span class="section-head__idx">(02)</span>
+        <h2 class="section-head__title reveal">Проекты</h2>
+      </div>
+
+      <article class="project reveal">
+        <span class="project__num">01</span>
+        <div class="project__body">
+          <div class="project__tags"><span>Хакатон</span><span>Медицина</span><span class="win">🏆 1-е место</span><span>Команда «Пантеры»</span></div>
+          <h3 class="project__title">«Мои Таблетки»</h3>
+          <p class="project__desc">Приложение напоминает о приёме лекарств людям с ослабленной
+          памятью: расписание видят и сам пациент, и тот, кто о нём заботится. Сделали с нуля
+          за 24 часа и взяли первое место в Medicine на
+          <a class="project__inline" href="https://www.fiztexhackathon.com/ru/#about" target="_blank" rel="noopener">FIZTEX Hackathon 2</a>
+          в составе команды <b>«Пантеры»</b>: 200 000 ₸ и скидка на обучение за рубежом.
+          После хакатона проект переименован в <b>Uzivanileky</b>.
+          <a class="project__link" href="https://github.com/alivenoviop-afk/tablets" target="_blank" rel="noopener">↗ GitHub</a></p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <span class="project__num">02</span>
+        <div class="project__body">
+          <div class="project__tags"><span>Архитектура</span><span>Экология</span></div>
+          <h3 class="project__title">«ФанАлм»</h3>
+          <p class="project__desc">Озеленение центра Алматы: больше деревьев и зелёных полос
+          вдоль улиц, чтобы летом пешеходные зоны не превращались в раскалённую плитку.
+          Считаем температуру и воздух по данным, а не на глаз. Май 2025, работаю сейчас.</p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <span class="project__num">03</span>
+        <div class="project__body">
+          <div class="project__tags"><span>Аналитика</span><span>Исследование</span></div>
+          <h3 class="project__title">Безопасность сахарозаменителей</h3>
+          <p class="project__desc">Сравнил напитки с сахарозаменителями и обычные сладкие:
+          что внутри, чем они отличаются и как это бьёт по весу. Материал для борьбы
+          с ожирением, собранный по цифрам, а не по заголовкам.</p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <span class="project__num">04</span>
+        <div class="project__body">
+          <div class="project__tags"><span>Медиа</span><span>Соц. проект</span></div>
+          <h3 class="project__title">«Alive R»</h3>
+          <p class="project__desc">Телеграм-канал и TikTok про свободу слова, пропаганду
+          и равенство. На пике было 1200 подписчиков, посты выходили каждый день по
+          отработанному расписанию. Дек 2023, отдал со-владельцу в Авг 2025.</p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <span class="project__num">05</span>
+        <div class="project__body">
+          <div class="project__tags"><span>Smart Nomad</span><span>Python</span><span>FastAPI</span></div>
+          <h3 class="project__title">Karshyhary</h3>
+          <p class="project__desc">Карта уборки снега для Алматы, Астаны, Павлодара и села
+          Космос. Житель кидает жалобу, подрядчик отмечает улицы, акимат утверждает план:
+          ИИ предлагает расчистку, человек её проверяет. FastAPI + Leaflet, трекеры техники
+          и прогноз погоды.
+          <a class="project__link" href="https://github.com/alivenoviop-afk/karshyhary" target="_blank" rel="noopener">↗ GitHub</a></p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <span class="project__num">06</span>
+        <div class="project__body">
+          <div class="project__tags"><span>ИИ · Аудит</span><span>Python</span><span class="win">MIT</span></div>
+          <h3 class="project__title">FinRepGYM</h3>
+          <p class="project__desc">Симулятор ИИ-аудитора: синтетические документы компании,
+          скрытые финансовые ошибки и формула награды, по которой модель доучивается.
+          206 тестов, 4 типа ошибок, три валюты (USD/EUR/KZT), Docker и CI.
+          <a class="project__link" href="https://github.com/alivenoviop-afk/FinRepGYM" target="_blank" rel="noopener">↗ GitHub</a></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ФОРМУЛЫ -->
+    <section class="lab" id="lab">
+      <div class="section-head">
+        <span class="section-head__idx">(03)</span>
+        <h2 class="section-head__title reveal">Формулы</h2>
+      </div>
+      <p class="lab__lead reveal">Пять формул, вокруг которых крутится моё оборудование.
+      Листай сам или жми на точки: каждая улетает в точку, а из неё рождается следующая.</p>
+
+      <div class="lab__stage reveal" id="labStage">
+        <div class="lab__viewport" id="labViewport">
+
+          <!-- 01 Градиентный спуск -->
+          <div class="lab-slide is-active" data-dot="78,64">
+            <div class="lab-slide__num">01 / 05</div>
+            <div class="lab-slide__formula">
+              <span class="f-var">θ</span><sub>t+1</sub> <span class="f-op">=</span>
+              <span class="f-var">θ</span><sub>t</sub> <span class="f-op">−</span>
+              <span class="f-var">η</span> <span class="f-op">∇</span><i>L</i>(<span class="f-var">θ</span><sub>t</sub>)
+            </div>
+            <svg class="lab-slide__graph" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+              <path class="g-axis" d="M20 160 H380 M40 170 V10"/>
+              <path class="g-curve" d="M40 20 C120 60 140 150 210 150 C280 150 300 70 380 40"/>
+              <circle class="g-dot g-dot--pulse" cx="312" cy="115" r="5"/>
+              <circle class="g-dot" cx="245" cy="150" r="4"/>
+              <circle class="g-dot" cx="185" cy="148" r="3"/>
+            </svg>
+            <div class="lab-slide__cap">Градиентный спуск. Так модели учатся: шаг вниз по склону ошибки, шаг за шагом, пока не станет хорошо.</div>
+          </div>
+
+          <!-- 02 Нормальное распределение -->
+          <div class="lab-slide" data-dot="50,30">
+            <div class="lab-slide__num">02 / 05</div>
+            <div class="lab-slide__formula">
+              <i>f</i>(<span class="f-var">x</span>) <span class="f-op">=</span>
+              <span class="f-frac"><span>1</span><span>σ√(2π)</span></span>
+              <i>e</i><sup>−(<span class="f-var">x</span>−<span class="f-var">μ</span>)²&thinsp;/&thinsp;2σ²</sup>
+            </div>
+            <svg class="lab-slide__graph" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+              <path class="g-axis" d="M20 160 H380"/>
+              <path class="g-curve" d="M30 158 C130 158 150 20 200 20 C250 20 270 158 370 158"/>
+              <path class="g-curve g-curve--ghost" d="M70 158 C150 158 165 60 205 60 C245 60 265 158 340 158"/>
+              <circle class="g-dot g-dot--pulse" cx="200" cy="20" r="5"/>
+            </svg>
+            <div class="lab-slide__cap">Нормальное распределение. Мои аналитические отчёты строятся на том, что данные лежат вокруг среднего, а не по краям.</div>
+          </div>
+
+          <!-- 03 Формула награды FinRepGYM -->
+          <div class="lab-slide" data-dot="86,22">
+            <div class="lab-slide__num">03 / 05</div>
+            <div class="lab-slide__formula">
+              <span class="f-var">R</span> <span class="f-op">=</span> clip
+              <span class="f-paren">(</span>2·<i>F</i>1 <span class="f-op">−</span> 1
+              <span class="f-op">−</span> 0.002<i>n</i><span class="f-paren">)</span>
+              <span class="f-op">,</span> <span class="f-op">−</span>1 … 1
+            </div>
+            <svg class="lab-slide__graph" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+              <path class="g-axis" d="M20 90 H380 M40 170 V10"/>
+              <path class="g-curve" d="M40 165 L150 95 L300 25 L380 25"/>
+              <path class="g-curve g-curve--ghost" d="M40 150 L380 40"/>
+              <circle class="g-dot g-dot--pulse" cx="300" cy="25" r="5"/>
+              <circle class="g-dot" cx="150" cy="95" r="3"/>
+            </svg>
+            <div class="lab-slide__cap">Формула награды из моего FinRepGYM: точность найденных ошибок минус штраф за лишние шаги, зажатая между −1 и +1.</div>
+          </div>
+
+          <!-- 04 Логистическая кривая -->
+          <div class="lab-slide" data-dot="50,50">
+            <div class="lab-slide__num">04 / 05</div>
+            <div class="lab-slide__formula">
+              <span class="f-var">σ</span>(<span class="f-var">z</span>) <span class="f-op">=</span>
+              <span class="f-frac"><span>1</span><span>1 + <i>e</i><sup>−z</sup></span></span>
+            </div>
+            <svg class="lab-slide__graph" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+              <path class="g-axis" d="M20 90 H380 M200 170 V10"/>
+              <path class="g-curve" d="M30 160 C140 160 160 145 200 90 C240 35 260 20 370 20"/>
+              <circle class="g-dot g-dot--pulse" cx="200" cy="90" r="5"/>
+            </svg>
+            <div class="lab-slide__cap">Логистическая кривая. Граница «да или нет»: во всех моих классификаторах решение проходит через её центр.</div>
+          </div>
+
+          <!-- 05 Байес -->
+          <div class="lab-slide" data-dot="22,34">
+            <div class="lab-slide__num">05 / 05</div>
+            <div class="lab-slide__formula">
+              <i>P</i>(<span class="f-var">A</span>|<span class="f-var">B</span>)
+              <span class="f-op">=</span>
+              <span class="f-frac"><span><i>P</i>(<span class="f-var">B</span>|<span class="f-var">A</span>)·<i>P</i>(<span class="f-var">A</span>)</span><span><i>P</i>(<span class="f-var">B</span>)</span></span>
+            </div>
+            <svg class="lab-slide__graph" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+              <path class="g-axis" d="M20 160 H380"/>
+              <path class="g-curve g-curve--ghost" d="M30 158 C130 158 150 40 200 40 C250 40 270 158 370 158"/>
+              <path class="g-curve" d="M60 158 C150 158 170 80 220 80 C270 80 290 158 380 158"/>
+              <circle class="g-dot g-dot--pulse" cx="88" cy="60" r="5"/>
+            </svg>
+            <div class="lab-slide__cap">Теорема Байеса. Когда появляются новые данные, я пересчитываю вероятность, а не выбрасываю старую оценку.</div>
+          </div>
+
+        </div>
+
+        <div class="lab__dots" id="labDots" role="tablist" aria-label="Формулы"></div>
+        <div class="lab__nav">
+          <button class="lab__arrow" id="labPrev" aria-label="Предыдущая">←</button>
+          <span class="lab__hint">листай · свайп · ←→</span>
+          <button class="lab__arrow" id="labNext" aria-label="Следующая">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДИПЛОМЫ / СЕРТИФИКАТЫ -->
+    <section class="certs" id="certificates">
+      <div class="section-head">
+        <span class="section-head__idx">(04)</span>
+        <h2 class="section-head__title reveal">Дипломы &amp; сертификаты</h2>
+      </div>
+
+      <div class="certs__grid">
+        <figure class="cert reveal" data-cert>
+          <div class="cert__frame">
+            <img src="certificates/smart-nomad-startup-battle-2026.png"
+                 alt="Сертификат Smart Nomad Startup Battle 2026 — Хачатурян Давид Арамаисович"
+                 loading="lazy">
+            <span class="cert__zoom">Открыть ⤢</span>
+          </div>
+          <figcaption>
+            <h3>Certificate of Participation</h3>
+            <p>Smart Nomad Startup Battle · 12 декабря 2026</p>
+            <a class="btn" href="certificates/smart-nomad-startup-battle-2026.pdf" download>Скачать PDF ↓</a>
+          </figcaption>
+        </figure>
+
+        <div class="certs__more reveal">
+          <h3>Ещё в резюме</h3>
+          <ul>
+            <li><b>FIZTEX Hackathon 2</b> · Medicine · 1-е место — команда «Пантеры», проект «Мои Таблетки»</li>
+            <li><b>6 проектов</b> в портфолио, один — с первым местом</li>
+          </ul>
+          <p class="certs__note">Каждый документ открывается по кнопке и скачивается
+          отдельным файлом. Нужен оригинал с печатью? Напиши в Telegram, пришлю.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contact" id="contact">
+      <div class="section-head">
+        <span class="section-head__idx">(05)</span>
+        <h2 class="section-head__title reveal">Скажи привет</h2>
+      </div>
+      <a class="contact__mail reveal" href="https://t.me/AliveeFu" target="_blank" rel="noopener">
+        @AliveeFu<span class="accent">_</span>
+      </a>
+      <div class="contact__rows">
+        <a class="contact__row reveal" href="https://wa.me/77758684731" target="_blank" rel="noopener">
+          <span>WhatsApp</span><b>+7 (775) 868-47-31</b><i>↗</i>
+        </a>
+        <a class="contact__row reveal" href="tel:+77785854206">
+          <span>Телефон</span><b>+7 (778) 585-42-06</b><i>↗</i>
+        </a>
+        <a class="contact__row reveal" href="https://github.com/alivenoviop-afk" target="_blank" rel="noopener">
+          <span>GitHub</span><b>alivenoviop-afk</b><i>↗</i>
+        </a>
+        <a class="contact__row reveal" href="https://t.me/AliveeFu" target="_blank" rel="noopener">
+          <span>Telegram</span><b>@AliveeFu</b><i>↗</i>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <span>Хачатурян Давид Арамаисович</span>
+      <span>Creative Technologist</span>
+    </div>
+    <div class="footer__big" aria-hidden="true">ХАЧАТУРЯН</div>
+    <div class="footer__bottom">
+      <span>©2026</span>
+      <span>Сделано с нуля</span>
+      <a href="#top" data-nav>Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- Лайтбокс сертификата -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">✕</button>
+    <img id="lightboxImg" src="" alt="">
+    <a class="btn lightbox__dl" id="lightboxDl" href="#" download>Скачать PDF ↓</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
